@@ -1,0 +1,11 @@
+STEP1_LIST 
+ZIP_VALID  
+STEP2_EXTRACT 
+EXTRACT_OK  
+STEP3_RENAME 
+RENAMED_FROM=C:\Users\kevin\.jdks\jdk-21.0.12.1+1 
+JAVA_OK  
+openjdk version "21.0.12.1" 2026-08-18 LTS
+OpenJDK Runtime Environment Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode, sharing)
+ALL_DONE 

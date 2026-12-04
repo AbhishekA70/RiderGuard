@@ -1,0 +1,43 @@
+
+> riderguard@1.0.0 build
+> next build
+
+  ▲ Next.js 14.2.5
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/18) ...
+   Generating static pages (4/18) 
+   Generating static pages (8/18) 
+   Generating static pages (13/18) 
+ ✓ Generating static pages (18/18)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                              Size     First Load JS
+┌ ○ /                                    441 B            88 kB
+├ ○ /_not-found                          875 B          88.4 kB
+├ ○ /alerts                              1.39 kB         155 kB
+├ ○ /analytics                           102 kB          256 kB
+├ ○ /dashboard                           2.93 kB         157 kB
+├ ○ /dashcam                             3.21 kB         157 kB
+├ ○ /devices                             1.16 kB         155 kB
+├ ○ /forgot-password                     732 B           129 kB
+├ ○ /geofencing                          2.73 kB         157 kB
+├ ○ /login                               6.2 kB          137 kB
+├ ○ /motorcycle                          1.06 kB         155 kB
+├ ○ /register                            4.1 kB          135 kB
+├ ○ /rides                               2.32 kB         156 kB
+├ ○ /safety                              1.81 kB         156 kB
+├ ○ /settings                            1.8 kB          156 kB
+└ ○ /tracking                            2.29 kB         156 kB
++ First Load JS shared by all            87.5 kB
+  ├ chunks/23-26cfe79e06215823.js        31.8 kB
+  ├ chunks/fd9d1056-428ddb97dac85474.js  53.6 kB
+  └ other shared chunks (total)          2.08 kB
+
+
+○  (Static)  prerendered as static content
+
