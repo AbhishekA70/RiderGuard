@@ -1,0 +1,263 @@
+Here is a complete, GitHub-ready **`README.md`** for your **RIDERGUARD** project, structured for your MCA Mini Project repository:
+
+```markdown
+# RIDERGUARD — Smart Motorcycle Safety, Surveillance & Anti-Theft System
+
+[![Academic Session](https://img.shields.io/badge/Session-2026--27%20(ODD)-blue)]()
+[![Course](https://img.shields.io/badge/Course-MCA--P2301%20Mini%20Project-0F3460)]()
+[![Target Vehicle](https://img.shields.io/badge/Target%20Vehicle-TVS%20Apache%20RTR%20310-F59E0B)]()
+[![Prototype ID](https://img.shields.io/badge/Device%20ID-RG--AP310--001-10B981)]()
+
+**RIDERGUARD** is a modular, automotive-grade embedded-IoT safety, dual-camera surveillance, and anti-theft system engineered for the **TVS Apache RTR 310** (Reg. No.: `JH-01-GQ-6750` | Prototype ID: `RG-AP310-001`). Developed as an MCA Mini Project at the **Department of Computer Science & Engineering, Sarala Birla University, Ranchi**, RIDERGUARD unifies multi-constellation GNSS tracking, six-axis inertial crash classification, synchronized dual-1080p dashcam recording, ignition-OFF parking surveillance, and isolated backup power management into a decoupled two-PCB architecture[cite: 3, 54].
+
+---
+
+## Table of Contents
+- [Key Features](#key-features)
+- [Two-PCB Modular System Architecture](#two-pcb-modular-system-architecture)
+- [Hardware Reference BOM (23 Components)](#hardware-reference-bom-23-components)
+- [8-Stage Dual-Axis Crash Detection Pipeline](#8-stage-dual-axis-crash-detection-pipeline)
+- [Automotive Power Protection & Isolation](#automotive-power-protection--isolation)
+- [Software, Cloud & App Stack](#software-cloud--app-stack)
+- [Project Repository Structure](#project-repository-structure)
+- [Experimental Validation Benchmarks](#experimental-validation-benchmarks)
+- [Academic & Team Credits](#academic--team-credits)
+- [Disclaimer & Safety Notice](#disclaimer--safety-notice)
+
+---
+
+## Key Features
+
+- **Multi-Constellation GNSS Tracking & Ride History:** Real-time satellite positioning across **GPS, GLONASS, BeiDou, Galileo, and QZSS** via the Quectel EC200U-CN modem, streaming live coordinates, speed (`km/h`), heading (`°`), and trip logs with one-click CSV export[cite: 3, 54].
+- **Six-Axis Inertial Crash Classification:** Fuses 3-axis accelerometer (`±16g`) and 3-axis gyroscope (`±2000 dps`) data from the **TDK ICM-42688-P** IMU with GNSS speed and lean-angle checks to filter out Indian speed breakers and potholes[cite: 3, 54].
+- **15-Second Rider Cancellation & Manual SOS:** Triggers a 15-second audible buzzer and on-screen **`"I'M SAFE"`** cancellation window before escalating; also supports a guarded handlebar IP67 SOS switch for immediate P1/P2 emergency SMS and push alerts[cite: 3, 54].
+- **Non-Invasive Anti-Theft & Parking Surveillance:** Monitors key-ON/OFF ignition state via a high-impedance (`>100 kΩ`) sense circuit without loading factory ECU/ABS wiring, alerting on parked tilt, vibration, SIM removal, or battery disconnection[cite: 3, 54].
+- **Synchronized Dual-1080p Dashcam & Event Locking:** Records front and rear `1080p @ 30 fps` video onto a `128 GB` high-endurance microSD card with read-only `/LOCKED` clip protection upon crash/SOS triggers and optional LTE Cat-4 remote preview[cite: 3, 54].
+- **Circular Geofencing & Unified Dashboards:** Supports custom `100 m – 500 m` circular geofences with instant boundary breach alerts across both the **Next.js 14 Web Dashboard** and the **Android Companion App (`v2.4.1-demo`)**[cite: 3, 54].
+
+---
+
+## Two-PCB Modular System Architecture
+
+To prevent continuous dual-1080p video encoding from starving deterministic safety tasks or draining the backup battery, RIDERGUARD separates hardware across two decoupled printed circuit boards designed in **KiCad 10**[cite: 3, 54]:
+
+```text
+                  +-------------------------------------------+
+                  |   TVS APACHE RTR 310 (12V ELECTRICAL)     |
+                  +---------------------+---------------------+
+                                        | (5A Fuse + Reverse FET + TVS + LC EMI)
+                     +------------------+------------------+
+                     |                                     |
+                     v                                     v
++-----------------------------------------+   +-----------------------------------------+
+|   SUBSYSTEM A: MAIN CONTROLLER (PCB 1)  |   |   SUBSYSTEM B: VIDEO CONTROLLER (PCB 2) |
+|  - Espressif ESP32-S3-WROOM-1 (240 MHz) |   |  - Dedicated 2-Ch DVR / Video SoC       |
+|  - Quectel EC200U-CN (LTE Cat-1 + GNSS) |   |  - Front & Rear 1080p IP67 Cameras      |
+|  - TDK ICM-42688-P 6-Axis IMU (SPI2)    |   |  - 128 GB High-Endurance microSD        |
+|  - W25Q128JVE 16 MB Offline Flash (SPI3)|   |  - Quectel EC25-E (LTE Cat-4 Video)     |
+|  - 650 mAh Li-Po Backup (MCP73831/2)    |   +--------------------+--------------------+
++--------------------+--------------------+                        |
+                     | <------- Protected UART/CAN Lock Bus -------+
+                     v
++-------------------------------------------------------------------------------------+
+|     SUBSYSTEM C: SUPABASE (POSTGRESQL / RLS / STORAGE) + MQTT OVER TLS BROKER       |
++-----------------------------------+-------------------------------------------------+
+                                    |
+                  +-----------------+-----------------+
+                  v                                   v
+   +-----------------------------+     +-----------------------------+
+   |  ANDROID APP (v2.4.1-demo)  |     |   NEXT.JS 14 WEB DASHBOARD  |
+   +-----------------------------+     +-----------------------------+
+
+```
+
+---
+
+## Hardware Reference BOM (23 Components)
+
+> **NOTE:** Components listed below and in the project schematics are specified for **architectural and engineering reference purposes only**. Actual hardware modules and SKUs used in physical prototype builds may vary depending on availability and bench validation while preserving identical functional behavior.
+> 
+> 
+
+| # | Subsystem / Function | Reference Component / SKU | Role & Technical Notes |
+| --- | --- | --- | --- |
+| 01 | Main Controller MCU | Espressif `ESP32-S3-WROOM-1` | Dual-core Xtensa LX7 (`240 MHz`), Wi-Fi/BLE, SPI, UART, ADC; runs FreeRTOS FSM & IMU fusion.
+
+ |
+| 02 | Telemetry + GNSS Modem | Quectel `EC200U-CN` (GNSS SKU) | LTE Cat-1 bis (`5 Mbps` UL), Indian FDD/TDD bands, multi-constellation GNSS.
+
+ |
+| 03 | Video Cellular Modem | Quectel `EC25-E` | Dedicated LTE Cat-4 (`50 Mbps` UL) for Subsystem B remote preview & playback.
+
+ |
+| 04 | 6-Axis Motion Sensor | TDK InvenSense `ICM-42688-P` | 3-axis accelerometer (`±16g`) + 3-axis gyroscope (`±2000 dps`), SPI + Wake-on-Motion (`INT1`).
+
+ |
+| 05–06 | GNSS & LTE Antennas | Ceramic Patch + Wideband 4G Whip | Tuned for multi-GNSS L1 & Indian FDD/TDD LTE bands with `50 Ω` microstrip traces.
+
+ |
+| 07–09 | Dual Dashcam & DVR | Front/Rear IP67 `1080p` + 2-Ch DVR | Synchronized `1080p @ 30 fps` H.264/H.265 loop recording & UART/CAN event lock.
+
+ |
+| 10–11 | Storage & SIM Sockets | `128 GB` microSD + Dual Nano-SIM | Industrial high-endurance SD storage; ESD-protected dual Nano-SIM carriers.
+
+ |
+| 12 | Ignition-Sense Circuit | High-Impedance Opto/Divider Sense | Non-invasive (`>100 kΩ`) key-ON/OFF detection without loading Apache RTR 310 ECU.
+
+ |
+| 13–14 | Motion & Wake Logic | 8-Stage Fusion + Optional `SW-420` | Low-power parked wake trigger paired with deterministic 6-axis classification.
+
+ |
+| 15–16 | Isolated Backup Power | `650 mAh` Li-Po + `MCP73831/2` | Powers tracker, IMU, and SOS **only** during 12V battery cut; isolated from cameras.
+
+ |
+| 17–19 | Automotive Power Stage | Wide-Input Buck + TVS + FET + ADC | `9V–36V` step-down to `3.8V` (`2A` burst) & `3.3V`; low-voltage video load shedding.
+
+ |
+| 20–22 | Rider UI & Enclosures | IP67 SOS Button, Buzzer, RGB LEDs | Guarded handlebar SOS switch, audio countdown alerts, and IP67 sealed housings.
+
+ |
+| 23 | Offline Event Memory | Winbond `W25Q128JVE` (`16 MB` Flash) | Non-volatile SPI NOR ring buffer with CRC-32 integrity for zero-loss offline logs.
+
+ |
+
+---
+
+## 8-Stage Dual-Axis Crash Detection Pipeline
+
+1. **Baseline Bias Calibration:** Captures stationary accelerometer and gyroscope zero-rate offsets at boot and while parked.
+
+
+2. **1 kHz Synchronous SPI Acquisition:** Reads 3-axis linear acceleration (`Ax, Ay, Az`) and angular velocity (`ωx, ωy, ωz`) via SPI FIFO.
+
+
+3. **Digital Filtering:** Separates static gravity orientation from engine vibration and transient road shock.
+
+
+4. **Resultant Vector Magnitude Math:** Computes $\vert{}A\vert{} = \sqrt{A_x^2 + A_y^2 + A_z^2}$ in $g$ and $\vert{}\omega\vert{} = \sqrt{\omega_x^2 + \omega_y^2 + \omega_z^2}$ in $^\circ/\text{s}$.
+
+
+5. **Sliding Window Threshold Check:** Evaluates 200 ms peak impact (`|A| > 4.5g`) paired with rapid angular excursion (`|ω| > 180 °/s`).
+
+
+6. **Multi-Sensor Cross-Verification:** Cross-checks pre-impact GNSS speed (`> 15 km/h`), sudden deceleration (`< 3 km/h`), and sustained lean angle (`> 60°`).
+
+
+7. **15-Second Rider Cancellation Window:** Triggers buzzer and mobile **`"I'M SAFE"`** countdown modal to abort false alarms.
+
+
+8. **Confirmed Escalation & Video Lock:** Locks front/rear `/LOCKED` video segments, logs to SPI flash, and dispatches P1/P2 SMS & push alerts.
+
+
+
+---
+
+## Automotive Power Protection & Isolation
+
+* **Stage 1 Front-End Protection:** `12V Battery` → `5A Blade Fuse` → `Reverse-Polarity P-MOSFET` → `SMBJ TVS Surge Clamp` → `LC EMI Filter`.
+
+
+* **Domain A (Safety & Tracker):** Wide-input buck regulator delivers a dedicated `3.8V` (`2A` LTE burst-capable) rail for the `EC200U-CN` and a `3.3V` logic rail for the `ESP32-S3` and `ICM-42688-P`. The `650 mAh` Li-Po backup (charged via `MCP73831/2`) powers **Domain A only**.
+
+
+* **Domain B (Isolated Video):** Load-switched `12V → 5V` buck powers the dual `1080p` cameras, 2-Ch DVR, and `EC25-E` modem—completely isolated from the backup Li-Po and shed first if main bike battery voltage drops.
+
+
+
+---
+
+## Software, Cloud & App Stack
+
+| Layer | Technologies | Key Responsibilities |
+| --- | --- | --- |
+| **Embedded Firmware** | C/C++, Espressif `ESP-IDF v5.x`, `FreeRTOS` | Core-pinned tasks (`Core 1` IMU/FSM, `Core 0` LTE/MQTT/Flash), hardware watchdog, signed OTA.
+
+ |
+| **Hardware CAD** | `KiCad 10` EDA Suite | 4-layer FR-4 PCB layout (`50 Ω` controlled-impedance RF traces, antenna keep-out zones).
+
+ |
+| **Cloud Backend** | `Supabase` (PostgreSQL 15, Auth, Storage) | Relational schema (`USERS`, `DEVICES`, `TELEMETRY_LOGS`, `INCIDENT_EVENTS`, `TRIPS`, `GEOFENCES`) with RLS.
+
+ |
+| **Real-Time Messaging** | `MQTT over TLS` + HTTPS REST | Live telemetry streaming, remote Arm/Disarm commands, and instant tamper/geofence push alerts.
+
+ |
+| **Web & Mobile UI** | `Next.js 14` (18 routes) & `Android App` (`v2.4.1-demo`) | Live Ranchi map, circular geofencing, dual dashcam UI, 15s crash modal, CSV export & Demo Control drawer.
+
+ |
+
+---
+
+## Project Repository Structure
+
+```text
+RIDERGUARD/
+├── firmware/                  # ESP-IDF v5.x FreeRTOS C/C++ source (IMU fusion, FSM, AT-command manager)
+├── hardware/                  # KiCad 10 schematics, 4-layer PCB layouts, 23-item BOM & Gerber files
+├── cloud/                     # Supabase PostgreSQL schema, RLS policies & MQTT topic definitions
+├── web-dashboard/             # Next.js 14 + TypeScript + Leaflet live tracking & dashcam portal
+├── android-app/               # Android companion application (v2.4.1-demo) with Demo Control drawer
+└── docs/                      # SBU CSE Project Report, Synopsis, RTM, UML/ER diagrams & 6-Week WPRs
+
+```
+
+---
+
+## Experimental Validation Benchmarks
+
+| Verification Metric | Target Criterion | Measured Outcome | Status |
+| --- | --- | --- | --- |
+| **3.8V Buck Rail under 2A LTE Burst** | `3.80 V ± 2%` | `3.79 V` nominal (`3.72 V` min burst) | **PASS**
+
+ |
+| **Main 12V Disconnect Failover** | Seamless switch to `650 mAh` Li-Po | `< 1.5 ms` failover; tamper alert sent | **PASS**
+
+ |
+| **EC200U-CN Cold-Start GNSS TTFF** | `< 35 s` open-sky fix | `26.4 s` average (`14` satellites, `< 2.5 m` CEP) | **PASS**
+
+ |
+| **Speed-Breaker / Pothole Rejection** | Zero false crash alerts (`< 4.5g`) | Rejected (`2.8g–4.3g`); `> 60°` tip detected | **PASS**
+
+ |
+| **Crash / SOS DVR Clip Locking** | Read-only `/LOCKED` protection | Triggered within `< 120 ms` of UART lock | **PASS**
+
+ |
+| **Geofence Push Alert Latency** | `< 5.0 s` end-to-end delivery | `2.8 s` average MQTT → App latency | **PASS**
+
+ |
+
+---
+
+## Academic & Team Credits
+
+* **Institution:** Department of Computer Science & Engineering, **Sarala Birla University (SBU), Ranchi, Jharkhand**
+
+
+* **Programme:** Master of Computer Applications (MCA) — Semester III, Section A (`Batch: 2025–2027` | `Group No.: G5`)
+
+
+* **Course:** Mini Project (`MCA-P2301`, 2 CU) — Session `2026–27 (ODD)`
+
+
+* **Developers:**
+* **Abhishek Kumar** (`SBU2501470`)
+
+
+* **Mahima Bage** (`SBU2500330`)
+
+
+
+
+* **Project Guide:** **Dr. Avinash Kumar**, Assistant Professor, Department of CSE, SBU
+
+
+
+---
+
+## Disclaimer & Safety Notice
+
+RIDERGUARD is an assistive monitoring, security alerting, and post-incident evidence-collection prototype. It **does not** interface with or control critical motorcycle systems (throttle, braking, ABS, steering, or factory engine immobiliser circuits) and serves as a supplement to certified protective riding gear and emergency services.
+
+```
+
+```
