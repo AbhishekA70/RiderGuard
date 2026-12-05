@@ -1,3 +1,43 @@
+<svg width="900" height="190" viewBox="0 0 900 190" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="55%" stop-color="#0F3460" />
+      <stop offset="100%" stop-color="#083344" />
+    </linearGradient>
+    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0" />
+      <stop offset="50%" stop-color="#06B6D4" stop-opacity="1" />
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="190" rx="14" fill="url(#bgGrad)" stroke="#1E293B" stroke-width="2" />
+
+  
+  <circle cx="95" cy="95" r="10" fill="#06B6D4" />
+  <circle cx="95" cy="95" r="12" fill="none" stroke="#06B6D4" stroke-width="2">
+    <animate attributeName="r" from="12" to="48" dur="2.2s" repeatCount="indefinite" />
+    <animate attributeName="opacity" from="0.9" to="0" dur="2.2s" repeatCount="indefinite" />
+  </circle>
+
+  
+  <text x="165" y="82" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="800" letter-spacing="3">
+    RIDERGUARD
+  </text>
+  <text x="167" y="114" fill="#38BDF8" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600">
+    Smart Motorcycle Safety, Surveillance &amp; Anti-Theft System
+  </text>
+  <text x="167" y="140" fill="#94A3B8" font-family="Consolas, monospace" font-size="12.5">
+    TVS Apache RTR 310  |  Two-PCB Embedded IoT  |  Device ID: RG-AP310-001
+  </text>
+
+  
+  <line x1="60" y1="166" x2="840" y2="166" stroke="url(#accentLine)" stroke-width="2.5" />
+  <polyline fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-dasharray="760" stroke-dashoffset="760" points="60,166 260,166 278,150 292,178 306,144 322,172 338,166 560,166 578,150 592,178 606,144 622,172 638,166 840,166">
+    <animate attributeName="stroke-dashoffset" from="760" to="0" dur="3.2s" repeatCount="indefinite" />
+  </polyline>
+</svg>
 <div align="center">
   <img src="./assets/riderguard-banner.svg" width="100%" alt="RIDERGUARD Banner" />
 </div>
