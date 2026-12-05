@@ -1,12 +1,10 @@
-<!-- Animated Header Banner -->
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:0F3460,100:06B6D4&height=210&section=header&text=RIDERGUARD&fontSize=60&fontColor=FFFFFF&animation=fadeIn&fontAlignY=38&desc=Smart%20Motorcycle%20Safety%2C%20Surveillance%20%26%20Anti-Theft%20System&descAlignY=58&descSize=18" width="100%" alt="RIDERGUARD Banner" />
+  <img src="./assets/riderguard-banner.svg" width="100%" alt="RIDERGUARD Banner" />
 </div>
 
-<!-- Animated Typing Effect -->
 <div align="center">
   <a href="https://git.io/typing-svg">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=18&duration=3000&pause=1000&color=06B6D4&center=true&vCenter=true&multiline=false&width=780&lines=Two-PCB+Embedded+IoT+Architecture+for+TVS+Apache+RTR+310;6-Axis+IMU+Crash+Detection+%2B+15s+'I'M+SAFE'+SOS+Countdown;Multi-Constellation+GNSS+%2B+Dual-1080p+Loop+Dashcam+Surveillance;Real-Time+Supabase+%26+MQTT+Telemetry+%7C+Android+%26+Web+Dashboard" alt="Typing SVG" />
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=16&duration=3000&pause=1000&color=38BDF8&center=true&vCenter=true&width=680&lines=Two-PCB+Embedded+IoT+for+TVS+Apache+RTR+310;6-Axis+IMU+Crash+Detection+%2B+15s+'I'M+SAFE'+SOS;Multi-Constellation+GNSS+%2B+Dual-1080p+Dashcam;Supabase+%26+MQTT+Cloud+%7C+Android+%26+Web+App" alt="Typing SVG" />
   </a>
 </div>
 
@@ -14,13 +12,12 @@
 
 <div align="center">
 
-[![Academic Session](https://img.shields.io/badge/Session-2026--27%20(ODD)-0F172A?style=for-the-badge&logo=academia&logoColor=white)]()
+[![Academic Session](https://img.shields.io/badge/Session-2026--27%20(ODD)-1E293B?style=for-the-badge&logo=academia&logoColor=38BDF8)]()
 [![Course](https://img.shields.io/badge/Course-MCA--P2301%20Mini%20Project-0F3460?style=for-the-badge)]()
-[![Target Vehicle](https://img.shields.io/badge/Target%20Vehicle-TVS%20Apache%20RTR%20310-F59E0B?style=for-the-badge)]()
-[![Prototype ID](https://img.shields.io/badge/Device%20ID-RG--AP310--001-10B981?style=for-the-badge)]()
+[![Target Vehicle](https://img.shields.io/badge/Target%20Vehicle-TVS%20Apache%20RTR%20310-B45309?style=for-the-badge)]()
+[![Prototype ID](https://img.shields.io/badge/Device%20ID-RG--AP310--001-047857?style=for-the-badge)]()
 
 </div>
-
 ---
 
 **RIDERGUARD** is a modular, automotive-grade embedded-IoT safety, dual-camera surveillance, and anti-theft system engineered for the **TVS Apache RTR 310** (Reg. No.: `JH-01-GQ-6750` | Prototype ID: `RG-AP310-001`). Developed as an MCA Mini Project at the **Department of Computer Science & Engineering, Sarala Birla University, Ranchi**, RIDERGUARD unifies multi-constellation GNSS tracking, six-axis inertial crash classification, synchronized dual-1080p dashcam recording, ignition-OFF parking surveillance, and isolated backup power management into a decoupled two-PCB architecture.
