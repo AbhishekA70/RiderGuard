@@ -1,3 +1,89 @@
+<!-- Animated Header Banner -->
+<div align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:0F3460,100:06B6D4&height=210&section=header&text=RIDERGUARD&fontSize=60&fontColor=FFFFFF&animation=fadeIn&fontAlignY=38&desc=Smart%20Motorcycle%20Safety%2C%20Surveillance%20%26%20Anti-Theft%20System&descAlignY=58&descSize=18" width="100%" alt="RIDERGUARD Banner" />
+</div>
+
+<!-- Animated Typing Effect -->
+<div align="center">
+  <a href="https://git.io/typing-svg">
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=18&duration=3000&pause=1000&color=06B6D4&center=true&vCenter=true&multiline=false&width=780&lines=Two-PCB+Embedded+IoT+Architecture+for+TVS+Apache+RTR+310;6-Axis+IMU+Crash+Detection+%2B+15s+'I'M+SAFE'+SOS+Countdown;Multi-Constellation+GNSS+%2B+Dual-1080p+Loop+Dashcam+Surveillance;Real-Time+Supabase+%26+MQTT+Telemetry+%7C+Android+%26+Web+Dashboard" alt="Typing SVG" />
+  </a>
+</div>
+
+<br/>
+
+<div align="center">
+
+[![Academic Session](https://img.shields.io/badge/Session-2026--27%20(ODD)-0F172A?style=for-the-badge&logo=academia&logoColor=white)]()
+[![Course](https://img.shields.io/badge/Course-MCA--P2301%20Mini%20Project-0F3460?style=for-the-badge)]()
+[![Target Vehicle](https://img.shields.io/badge/Target%20Vehicle-TVS%20Apache%20RTR%20310-F59E0B?style=for-the-badge)]()
+[![Prototype ID](https://img.shields.io/badge/Device%20ID-RG--AP310--001-10B981?style=for-the-badge)]()
+
+</div>
+
+---
+
+**RIDERGUARD** is a modular, automotive-grade embedded-IoT safety, dual-camera surveillance, and anti-theft system engineered for the **TVS Apache RTR 310** (Reg. No.: `JH-01-GQ-6750` | Prototype ID: `RG-AP310-001`). Developed as an MCA Mini Project at the **Department of Computer Science & Engineering, Sarala Birla University, Ranchi**, RIDERGUARD unifies multi-constellation GNSS tracking, six-axis inertial crash classification, synchronized dual-1080p dashcam recording, ignition-OFF parking surveillance, and isolated backup power management into a decoupled two-PCB architecture.
+
+---
+
+## Table of Contents
+- [Key Features](#key-features)
+- [Two-PCB Modular System Architecture](#two-pcb-modular-system-architecture)
+- [Hardware Reference BOM (23 Components)](#hardware-reference-bom-23-components)
+- [8-Stage Dual-Axis Crash Detection Pipeline](#8-stage-dual-axis-crash-detection-pipeline)
+- [Automotive Power Protection & Isolation](#automotive-power-protection--isolation)
+- [Software, Cloud & App Stack](#software-cloud--app-stack)
+- [Project Repository Structure](#project-repository-structure)
+- [Experimental Validation Benchmarks](#experimental-validation-benchmarks)
+- [Academic & Team Credits](#academic--team-credits)
+- [Connect With Me](#connect-with-me)
+- [Disclaimer & Safety Notice](#disclaimer--safety-notice)
+
+---
+
+## Key Features
+
+- **Multi-Constellation GNSS Tracking & Ride History:** Real-time satellite positioning across **GPS, GLONASS, BeiDou, Galileo, and QZSS** via the Quectel EC200U-CN modem, streaming live coordinates, speed (`km/h`), heading (`°`), and trip logs with one-click CSV export.
+- **Six-Axis Inertial Crash Classification:** Fuses 3-axis accelerometer (`±16g`) and 3-axis gyroscope (`±2000 dps`) data from the **TDK ICM-42688-P** IMU with GNSS speed and lean-angle checks to filter out Indian speed breakers and potholes.
+- **15-Second Rider Cancellation & Manual SOS:** Triggers a 15-second audible buzzer and on-screen **`"I'M SAFE"`** cancellation window before escalating; also supports a guarded handlebar IP67 SOS switch for immediate P1/P2 emergency SMS and push alerts.
+- **Non-Invasive Anti-Theft & Parking Surveillance:** Monitors key-ON/OFF ignition state via a high-impedance (`>100 kΩ`) sense circuit without loading factory ECU/ABS wiring, alerting on parked tilt, vibration, SIM removal, or battery disconnection.
+- **Synchronized Dual-1080p Dashcam & Event Locking:** Records front and rear `1080p @ 30 fps` video onto a `128 GB` high-endurance microSD card with read-only `/LOCKED` clip protection upon crash/SOS triggers and optional LTE Cat-4 remote preview.
+- **Circular Geofencing & Unified Dashboards:** Supports custom `100 m – 500 m` circular geofences with instant boundary breach alerts across both the **Next.js 14 Web Dashboard** and the **Android Companion App (`v2.4.1-demo`)**[cite: 3, 54].
+
+---
+
+## Two-PCB Modular System Architecture
+
+To prevent continuous dual-1080p video encoding from starving deterministic safety tasks or draining the backup battery, RIDERGUARD separates hardware across two decoupled printed circuit boards designed in **KiCad 10**[cite: 3, 54]:
+
+```text
+                  +-------------------------------------------+
+                  |   TVS APACHE RTR 310 (12V ELECTRICAL)     |
+                  +---------------------+---------------------+
+                                        | (5A Fuse + Reverse FET + TVS + LC EMI)
+                     +------------------+------------------+
+                     |                                     |
+                     v                                     v
++-----------------------------------------+   +-----------------------------------------+
+|   SUBSYSTEM A: MAIN CONTROLLER (PCB 1)  |   |   SUBSYSTEM B: VIDEO CONTROLLER (PCB 2) |
+|  - Espressif ESP32-S3-WROOM-1 (240 MHz) |   |  - Dedicated 2-Ch DVR / Video SoC       |
+|  - Quectel EC200U-CN (LTE Cat-1 + GNSS) |   |  - Front & Rear 1080p IP67 Cameras      |
+|  - TDK ICM-42688-P 6-Axis IMU (SPI2)    |   |  - 128 GB High-Endurance microSD        |
+|  - W25Q128JVE 16 MB Offline Flash (SPI3)|   |  - Quectel EC25-E (LTE Cat-4 Video)     |
+|  - 650 mAh Li-Po Backup (MCP73831/2)    |   +--------------------+--------------------+
++--------------------+--------------------+                        |
+                     | <------- Protected UART/CAN Lock Bus -------+
+                     v
++-------------------------------------------------------------------------------------+
+|     SUBSYSTEM C: SUPABASE (POSTGRESQL / RLS / STORAGE) + MQTT OVER TLS BROKER       |
++-----------------------------------+-------------------------------------------------+
+                                    |
+                  +-----------------+-----------------+
+                  v                                   v
+   +-----------------------------+     +-----------------------------+
+   |  ANDROID APP (v2.4.1-demo)  |     |   NEXT.JS 14 WEB DASHBOARD  |
+   +-----------------------------+     +-----------------------------+
 # RIDERGUARD — Smart Ride Protection (Frontend Demo)
 
 > **DEMO ONLY.** All GPS tracking, camera footage, crash detection, SMS/call, and hardware states are fully simulated in the browser. No real emergency call, SMS, email, or hardware connection is ever triggered. Use this as a frontend prototype, UI/UX reference, or demo scaffold — not as a production safety system.
