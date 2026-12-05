@@ -1,0 +1,41 @@
+# 🏍️ RIDERGUARD — Smart Ride Protection (Web Dashboard Demo)
+
+> **Your ride. Your safety. Your control.**  
+> An interactive dark-themed web dashboard prototype for the **RIDERGUARD** motorcycle safety, dual-dashcam, and telemetry system, built for the **TVS Apache RTR 310**.
+
+> ⚠️ **Demo Mode Notice:** This web application is a frontend demonstration using simulated telemetry, GPS routes, and placeholder camera feeds. No real hardware is connected and no real SMS/emergency calls are sent.
+
+---
+
+## ✨ Key Features
+
+- **📊 Overview Dashboard**
+  - Live location preview, motorcycle status panel (Ignition, Parked/Moving state, GPS & 4G connectivity, Front/Rear camera status, Tracker & Main battery levels), **Armed/Disarmed** security toggle, Quick Actions, and Recent Events feed.
+- **🗺️ Live GPS Tracking**
+  - Interactive **Leaflet + OpenStreetMap** map with a predefined Ranchi demo route, simulated speed (`km/h`), heading, accuracy, distance, 4G signal strength, and live sync controls.
+- **📹 Dual 1080p Dashcam Interface**
+  - Front (Road View) and Rear (Rear View) 1080p demo preview cards with dedicated tabs for **Live Preview**, **Recordings**, **Storage**, and **Settings**.
+- **🚨 Crash & Safety Simulation**
+  - Simulated 6-axis IMU telemetry (**Accelerometer X/Y/Z** in `g` and **Gyroscope** in `°/s`), impact meter, emergency contacts manager, and an interactive **Crash Event Modal** with an auto-escalation countdown (`I'M SAFE` / `SIMULATE ESCALATION`).
+- **🧪 Built-in Demo Control Panel**
+  - Trigger real-time state changes across the dashboard: Start/Stop GPS simulation, Ignition ON/OFF, Movement, Front Cam Disconnect, Device Disconnect/Reconnect, Geofence Entry, Battery Warning, Crash Event, and **Reset All Demo Data**.
+- **🧭 Full Navigation Suite**
+  - Dedicated sections for **Overview**, **Live Tracking**, **Dashcam**, **Crash & Safety**, **Ride History**, **Geofencing**, **Alerts**, **Analytics**, **My Motorcycle**, **Device Management**, and **Settings**.
+
+---
+
+## 🔐 Demo Login Credentials
+
+Open `/login` and use the one-click **Demo Login** button, or sign in with:
+
+- **Email:** `demo@riderguard.app`
+- **Password:** `Rider@123`
+
+---
+
+## 🚀 Quick Start (Localhost & Network)
+
+### 1. Clone the Repository
+```bash
+git clone [https://github.com/AbhishekA70/RiderGuard.git](https://github.com/AbhishekA70/RiderGuard.git)
+cd RiderGuard
